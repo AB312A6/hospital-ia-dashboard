@@ -1,11 +1,13 @@
 name: Wake up Streamlit
 on:
   schedule:
-    - cron: '0 12 * * *'
-# Se ejecuta diario a las 12:00 PM UTC
+    - cron: '0 */6 * * *' # Ahora se ejecutará cada 6 horas en lugar de cada 24
+  workflow_dispatch: # Esto nos permite probarlo manualmente cuando queramos
+
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
       - name: Send request
-        run: curl -I https://dashboard-rpc53bgkx8dkxccpwmw4tr.streamlit.app/
+        run: |
+          curl -L -v https://dashboard-rpc53bgkx8dkxccpwmw4tr.streamlit.app/
